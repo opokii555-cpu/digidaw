@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiket Pesawat - Penerbangan Murah</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        nav {
+            background-color: #333;
+            padding: 10px;
+            text-align: center;
+        }
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #007bff;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        table th, table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        table th {
+            background-color: #f2f2f2;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            max-width: 400px;
+        }
+        form label {
+            margin: 10px 0 5px;
+        }
+        form input, form select, form button {
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        form button {
+            background-color: #28a745;
+            color: white;
+            cursor: pointer;
+        }
+        form button:hover {
+            background-color: #218838;
+        }
+        .receipt {
+            background-color: #e9ecef;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #333;
+            color: white;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Selamat Datang di Tiket Pesawat Murah</h1>
+        <p>Pesan tiket penerbangan Anda dengan mudah dan cepat.</p>
+    </header>
+    
+    <nav>
+        <a href="#jadwal">Jadwal Penerbangan</a>
+        <a href="#harga">Harga Tiket</a>
+        <a href="#pesan">Pesan Tiket</a>
+        <a href="#bukti">Bukti Pesanan</a>
+    </nav>
+    
+    <div class="container">
+        <section id="jadwal">
+            <h2>Jadwal Penerbangan</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Penerbangan</th>
+                        <th>Asal</th>
+                        <th>Tujuan</th>
+                        <th>Waktu Keberangkatan</th>
+                        <th>Waktu Kedatangan</th>
+                        <th>Durasi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>GA 101</td>
+                        <td>Jakarta (CGK)</td>
+                        <td>Surabaya (SUB)</td>
+                        <td>08:00</td>
+                        <td>09:30</td>
+                        <td>1h 30m</td>
+                    </tr>
+                    <tr>
+                        <td>LN 202</td>
+                        <td>Jakarta (CGK)</td>
+                        <td>Bali (DPS)</td>
+                        <td>10:00</td>
+                        <td>12:00</td>
+                        <td>2h 00m</td>
+                    </tr>
+                    <tr>
+                        <td>QG 303</td>
+                        <td>Surabaya (SUB)</td>
+                        <td>Medan (KNO)</td>
+                        <td>14:00</td>
+                        <td>16:30</td>
+                        <td>2h 30m</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        
+        <section id="harga">
+            <h2>Harga Tiket</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Rute</th>
+                        <th>Kelas Ekonomi</th>
+                        <th>Kelas Bisnis</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Jakarta - Surabaya</td>
+                        <td>Rp 500.000</td>
+                        <td>Rp 1.200.000</td>
+                    </tr>
+                    <tr>
+                        <td>Jakarta - Bali</td>
+                        <td>Rp 800.000</td>
+                        <td>Rp 1.800.000</td>
+                    </tr>
+                    <tr>
+                        <td>Surabaya - Medan</td>
+                        <td>Rp 1.000.000</td>
+                        <td>Rp 2.500.000</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        
+        <section id="pesan">
+            <h2>Pesan Tiket Penerbangan</h2>
+            <form id="bookingForm">
+                <label for="name">Nama Lengkap:</label>
+                <input type="text" id="name" required>
+                
+                <label for="email">Email:</label>
+                <input type="email" id="email" required>
+                
+                <label for="flight">Pilih Penerbangan:</label>
+                <select id="flight" required>
+                    <option value="">-- Pilih --</option>
+                    <option value="GA 101">GA 101 - Jakarta ke Surabaya</option>
+                    <option value="LN 202">LN 202 - Jakarta ke Bali</option>
+                    <option value="QG 303">QG 303 - Surabaya ke Medan</option>
+                </select>
+                
+                <label for="class">Kelas:</label>
+                <select id="class" required>
+                    <option value="economy">Ekonomi</option>
+                    <option value="business">Bisnis</option>
+                </select>
+                
+                <button type="submit">Pesan Tiket</button>
+            </form>
+        </section>
+        
+        <section id="bukti" style="display: none;">
+            <h2>Bukti Pesanan Tiket</h2>
+            <div class="receipt" id="receipt">
+                <p><strong>Nama:</strong> <span id="receiptName"></span></p>
+                <p><strong>Email:</strong> <span id="receiptEmail"></span></p>
+                <p><strong>Penerbangan:</strong> <span id="receiptFlight"></span></p>
+                <p><strong>Kelas:</strong> <span id="receiptClass"></span></p>
+                <p><strong>Status:</strong> Pesanan Berhasil! Silakan bayar di konter.</p>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <p>&copy; 2023 Tiket Pesawat Murah. Semua hak dilindungi.</p>
+    </footer>
+    
+    <script>
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const flight = document.getElementById('flight').value;
+            const flightClass = document.getElementById('class').value;
+            
+            document.getElementById('receiptName').textContent = name;
+            document.getElementById('receiptEmail').textContent = email;
+            document.getElementById('receiptFlight').textContent = flight;
+            document.getElementById('receiptClass').textContent = flightClass;
+            
+            document.getElementById('bukti').style.display = 'block';
+            window.location.hash = '#bukti';
+        });
+    </script>
+</body>
+</html>
